@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Chats</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+    <div class="AC"><span class="A">All</span><span class="C">Chats</span></div>
+    
+    <br>
+    <% for ( let chat of chats) { %>
+    <div class="chat">
+        <p>From : <i><%= chat.from %></i></p>
+        <div class="msg">
+            <p> <%= chat.msg %></p>
+            <form method="get" action="/chats/<%= chat._id %>/edit">
+                <div>
+                    <button class="icon"><i class="fa-solid fa-pencil"></i></button>
+                </div>
+            </form>
+            <br>
+            <form method="post" action="/chats/<%= chat._id %>?_method=DELETE">
+                <div>
+                    <button class="icon"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            </form>
+        </div>
+        <p>Received by <i><%= chat.to %></i></p>
+        <hr>
+        <div class="TD">
+            <span class="date"><%= chat.created_at.toString().split(" ").slice(0, 4).join("-") %></span>
+        <span class="time"><%= chat.created_at.toString().split(" ")[4] %></span>
+        </div>
+        
+    </div>
+    <br><br>
+    <% } %> 
+    <form method="get" action="/chats/new">
+        <input class="chatIcon" type="image" src="https://icons.iconarchive.com/icons/designcontest/ecommerce-business/128/chat-icon.png">
+    </form>
+</body>
+</html>
+

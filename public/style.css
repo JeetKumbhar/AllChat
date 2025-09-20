@@ -1,0 +1,50 @@
+body {
+    margin-left: 20px;
+}
+
+.icon {
+  all: unset;   /* removes all default styles */
+  cursor: pointer; /* optional: keep pointer on hover */
+  color: black;
+  display: flex;
+}
+
+.chatIcon {
+    height: 100px;
+    width: 100px;
+}
+
+.chat {
+    background-color: rgba(161, 213, 105);
+    padding: 2px 30px;
+    border-radius: 16px;
+    display: inline-block;
+    width: 300px;
+}
+
+.msg {
+    background-color: rgba(46, 102, 168);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 16px;
+    font-size: 20px;
+}
+
+.A {
+    font-size: xx-large;
+    font-weight: bolder;
+    height: 20px;
+    color: rgba(46, 102, 168);
+    font-family: sans-serif;
+}
+.C {
+    font-size: xx-large;
+    height: 20px;
+    color: rgba(102, 187, 53);
+    font-family: cursive;
+}
+
+.TD {
+    display: flex;
+    justify-content: space-between;
+}
